@@ -1,0 +1,13 @@
+{
+  "name": "nosql_1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed:shop:faker": "node scripts/06-seed-shop-faker.js"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.7.0",
+    "mongodb": "^6.11.0"
+  }
+}

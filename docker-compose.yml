@@ -13,5 +13,17 @@ services:
       - ./scripts:/docker-entrypoint-initdb.d
     restart: unless-stopped
 
+  mongo-rs:
+    image: mongo:7.0
+    container_name: mongo-rs
+    entrypoint: ["bash", "/mongo-rs-entrypoint.sh"]
+    ports:
+      - "27018:27018"
+    volumes:
+      - mongo_rs_data:/data/db
+      - ./scripts/mongo-rs-entrypoint.sh:/mongo-rs-entrypoint.sh:ro
+    restart: unless-stopped
+
 volumes:
   mongo_data:
+  mongo_rs_data:
